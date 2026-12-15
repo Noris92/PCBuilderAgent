@@ -1,0 +1,41 @@
+# RAG evaluation (2026-12-15 19:05)
+
+Corpus: 50 documents, 1585 chunks (max 900 chars, section-aware), 41 duplicate chunks removed. Questions: 26.
+
+| Retrieval | recall@1 | recall@3 | recall@5 | MRR |
+|---|---|---|---|---|
+| Vector (baseline) | 88% | 96% | 96% | 0.91 |
+| Keyword | 85% | 96% | 96% | 0.90 |
+| Hybrid (used by the agent) | 92% | 96% | 100% | 0.95 |
+
+Correct answers (generated from top-3 hybrid chunks, expected keyword present): **25/26 = 96%**
+
+## Per question (rank of the first expected document; - = not in top 5)
+| Id | Question | Expected doc | Vector rank | Hybrid rank | Correct | Answer |
+|---|---|---|---|---|---|---|
+| R01 | What voltage does DDR5 memory use compared to DDR4? | ddr5-sdram.md | 1 | 1 | yes | DDR5 reduces memory voltage to 1.1 V compared to the 1.2 V required by DDR4 [ddr5-sdram.md#1]. |
+| R02 | What does the M.2 size code 2280 mean? | m-2.md | 1 | 1 | yes | The M.2 size code "2280" means the module is 22 mm wide and 80 mm long [m-2.md#8]. |
+| R03 | How many contacts does AMD's Socket AM5 have (LGA number)? | socket-am5.md | 1 | 1 | yes | AMD's Socket AM5 is an LGA 1718 socket, meaning it has 1718 contacts [socket-am5.md#0]. |
+| R04 | Which Intel desktop processors use the LGA 1851 socket? | lga-1851.md, arrow-lake-microprocessor.md | 1 | 1 | yes | The Intel desktop processors that use the LGA 1851 socket are Meteor Lake-PS embedded and Arrow Lake-S desktop processors. [lga-1851.md#0] |
+| R05 | What efficiency at 50% load does an 80 Plus Titanium power supply need? | 80-plus.md, power-supply-unit-computer.md | 1 | 1 | yes | An 80 Plus Titanium power supply provides the best efficiency of 94% at 50% load at 115 V and 95.4% at 50% load at 230 V [power-supply-unit-computer.md#44]. |
+| R06 | What is Multi Frame Generation and which graphics cards support it? | geforce-rtx-50-series.md, deep-learning-super-sampling.md | 3 | 1 | yes | Multi Frame Generation is a feature in DLSS that dynamically generates multiple frames for better performance and is officially supported only on Nvidia RTX 50-series GPUs. It allows for up to 6x frame generation in DLSS 4.5 on these cards. Though unofficially, it has been demonstrated to operate on RTX 30-series GPUs as well [deep-learning-super-sampling.md#1, deep-learning-super-sampling.md#20]. |
+| R07 | Which GPU architecture is the Radeon RX 9000 series based on? | radeon-rx-9000-series.md | 1 | 1 | yes | The Radeon RX 9000 series is based on the RDNA 4 architecture [radeon-rx-9000-series.md#0]. |
+| R08 | When was the Intel Arc B580 released? | intel-arc.md | 1 | 1 | yes | The Intel Arc B580 was released in December 2024. [intel-arc.md#1 "Intel Arc > Overview"] |
+| R09 | In the ATX12VO standard, which connector replaces the 24-pin motherboard connector? | atx.md, power-supply-unit-computer.md | 1 | 1 | yes | In the ATX12VO standard, the 24-pin ATX12V connector is replaced by a new 10-pin connector to supply the motherboard [atx.md#47 "ATX > ATX12VO"]. |
+| R10 | What transfer rate per lane does PCI Express 5.0 have? | pci-express.md | 1 | 1 | yes | PCI Express 5.0 has a transfer rate of 32 GT/s per lane. [pci-express.md#49 "PCI Express > PCI Express 5.0"] |
+| R11 | Which Intel processor generations use the LGA 1700 socket? | lga-1700.md, compatibility-rules.md | 1 | 1 | yes | Intel desktop processors based on Alder Lake and Raptor Lake generations use the LGA 1700 socket [lga-1700.md#0]. |
+| R12 | On which architecture are the RTX 5070, 5080 and 5090 based? | geforce-rtx-50-series.md | 1 | 1 | yes | The RTX 5070, 5080, and 5090 are based on Nvidia's Blackwell architecture. [GeForce RTX 50 series > Overview] |
+| R13 | Why did some Intel Raptor Lake CPUs become unstable? | raptor-lake.md | 1 | 1 | yes | Some Intel Raptor Lake CPUs became unstable because their clock tree circuit was supplied with improperly high voltages by the BIOS code and microcode, causing accelerated aging and degradation over time [raptor-lake.md#1]. |
+| R14 | What does the acronym CUDA stand for? | cuda.md | 1 | 1 | yes | CUDA stands for Compute Unified Device Architecture [cuda.md#0 "CUDA > Overview"]. |
+| R15 | When did AMD Zen 5 desktop processors launch? | zen-5.md | 1 | 1 | yes | AMD Zen 5 desktop processors launched in August 2024 [zen-5.md#0]. |
+| R16 | Which two kinds of cores does Intel Alder Lake's hybrid design combine? | alder-lake.md | 1 | 1 | yes | Intel Alder Lake's hybrid design combines Golden Cove performance cores and Gracemont efficiency cores [alder-lake.md#0 "Alder Lake > Overview"]. |
+| R17 | What kind of memory do solid-state drives store data in? | solid-state-drive.md | 1 | 1 | yes | Solid-state drives store data in semiconductor cells using non-volatile memory, typically NAND flash, with some using other technologies like 3D XPoint and MRAM [solid-state-drive.md#0, solid-state-drive.md#3, solid-state-drive.md#24]. |
+| R18 | What is frame rate and in what unit is it expressed? | frame-rate.md | 1 | 1 | yes | Frame rate is the frequency at which consecutive images (frames) are captured or displayed, commonly expressed in frames per second (frame/s or FPS) [frame-rate.md#0]. |
+| R19 | What does DPI mean for a computer mouse? | computer-mouse.md | 1 | 1 | yes | DPI for a computer mouse means dots per inch, which is the number of steps the mouse reports when it moves one inch, and it essentially equates to the mouse's sensitivity or counts per inch (CPI) that reflects how fast the cursor moves relative to mouse movement (computer-mouse.md#80, computer-mouse.md#59). |
+| R20 | Which new power connector did the GeForce RTX 40 series use? | geforce-rtx-40-series.md | 3 | 3 | yes | The GeForce RTX 40 series used the 12VHPWR connector as the new power connector on higher power cards such as the RTX 4070 Super, RTX 4070 Ti, RTX 4080, and RTX 4090. [geforce-rtx-50-series.md#6; geforce-rtx-50-series.md#5] |
+| R21 | What type of video memory do GeForce RTX 50 series GPUs use? | geforce-rtx-50-series.md, gddr7-sdram.md | 1 | 1 | yes | GeForce RTX 50 series GPUs use GDDR7 video memory, except for the entry-level RTX 5050 which uses GDDR6. RTX 50 series desktop GPUs specifically use GDDR7 modules from Samsung [geforce-rtx-50-series.md#4, #12]. |
+| R22 | How does a heat pipe move heat away from a CPU? | computer-cooling.md, heat-sink.md | 1 | 1 | yes | A heat pipe moves heat away from a CPU by having a liquid inside absorb heat and evaporate at the hot end (CPU), then the vapor travels to the cooler end where it condenses and releases heat; the liquid returns to the hot end by gravity or capillary action, creating a cycle that transfers heat efficiently to a radiator heatsink for cooling [computer-cooling.md#33]. |
+| R23 | What is thermal design power (TDP)? | thermal-design-power.md | 1 | 1 | yes | Thermal design power (TDP) is the maximum amount of heat that a computer component (CPU, GPU, or system on chip) can generate and that its cooling system is designed to dissipate during normal operation at a non-turbo clock rate (base frequency) [thermal-design-power.md#0]. |
+| R24 | How should I size a power supply for my PC build and how much headroom should I keep? | compatibility-rules.md | - | 4 | **no** | You should size your power supply around 40% greater than your system's calculated power consumption to protect against performance degradation and overloading. This means selecting a supply with capacity appropriate to your device's needs, ensuring some headroom above the expected load [power-supply-unit-computer.md#32; 80-plus.md#9]. |
+| R25 | Which motherboards and memory does Intel Core Ultra 200 (Arrow Lake) need? | compatibility-rules.md, arrow-lake-microprocessor.md, lga-1851.md | 1 | 1 | yes | Intel Core Ultra 200 (Arrow Lake) desktop processors require motherboards with DDR5 memory support exclusively (DDR4 support removed), specifically supporting DDR5-5600 UDIMM speeds and enhanced with CUDIMM and CSODIMM memory for better stability and overclocking, potentially including motherboards with LGA 1851 socket and CAMM2 memory slots as shown by ASRock [arrow-lake-microprocessor.md#0, #14; ddr5-sdram.md#14]. |
+| R26 | How much VRAM do I need to run a 13B local LLM? | compatibility-rules.md | 1 | 1 | yes | To run a 13B local LLM at 4-bit quantization, you need about 10-12GB of VRAM [compatibility-rules.md#2]. |
